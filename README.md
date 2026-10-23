@@ -1,28 +1,136 @@
 # Antibody cysteine analysis
 
-Scripts and reproducibility materials for analysis of non-canonical cysteines in antibody sequences and immunoglobulin germline reference data.
+Scripts and curated reproducibility materials for analysis of non-canonical cysteines in antibody sequences and human immunoglobulin germline reference data.
 
-## Data sources
+## Sources
 
 - IMGT: https://www.imgt.org/
-- GSRS: https://gsrs.ncats.nih.gov/
-- Protein Data Bank: https://www.rcsb.org/
+- Global Substance Registration System (GSRS): https://gsrs.ncats.nih.gov/; public snapshot dated August 6, 2026.
+- Protein Data Bank (PDB): https://www.rcsb.org/; PDB 2HWZ supplies the Palivizumab sequence used in the sequence-table workflow.
 
-Source versions, sequence identifiers and input checksums are documented with the corresponding analyses. Original IMGT reference files and the full GSRS database export are not redistributed here.
+Original IMGT reference FASTAs and the full GSRS export are not redistributed here. Obtain source inputs separately and retain their original versions. The committed checksum files identify the inputs used; newer exports may produce different results.
 
-## Repository contents
+## Contents
 
-Scripts, curated sequence files and supporting metadata will be organized by analysis. Instructions and dependencies will accompany each workflow.
+| File or directory | Purpose |
+| --- | --- |
+| `analyze_germline_cys.py` | Read the IMGT reference FASTAs; produce V/J annotations, six-frame D translations and input checksums. |
+| `check_duplicate_alleles.py` | Inspect duplicate allele records in the lambda V reference. |
+| `make_germline_single_cys_table.py` | Assemble selected V/D/J annotations from generated intermediate tables. |
+| `make_table1_summary.py` | Generate the germline summary and supplementary location table. |
+| `verify_table1.py` | Independently recount the reference FASTAs and check summary counts, locations and input checksums. |
+| `compare_IGHD_TableS3.py` | Compare D translations with an embedded historical Table S3 allele list; an ancillary comparison, not required to generate the main tables. |
+| `Table1_germline_summary.tsv` | Curated germline summary. |
+| `TableS_germline_single_cys_locations.tsv` | Germline sites and their allele memberships. |
+| `germline_single_cys_table.tsv` | Selected per-allele/frame annotations. |
+| `input_checksums.tsv` | SHA-256 fingerprints for the seven IMGT source inputs. |
+| `extract_gsrs_proteins.py` | Extract protein records from the gzip-compressed GSRS snapshot. |
+| `extract_gsrs_mabs_20260806.py` | Select antibody records and produce their sequence summary. |
+| `gsrs_single_cys_imgt_20260806.py` | Number sequences with ANARCI and generate screen and review tables. |
+| `extract_single_cys_domains.py` | Extract the specified cysteine-bearing variable domains, including a documented PDB-derived Palivizumab fallback. |
+| `make_table_s2.py` | Combine the finalized annotation table and local sequence inputs into auditable outputs. |
+| `TableS2_results/` | Curated sequence tables, FASTA, full deposited subunits, review notes, provenance and input checksums. |
 
-## Reproducibility
+## Requirements
 
-Retain the specified input versions when rerunning an analysis. SHA-256 checksums identify the source files used.
+Use Python 3.9 or newer for the standard-library workflows. The two ANARCI scripts require a working installation of ANARCI and its HMMER runtime/database. Check the intended environment before running them:
 
-## Citation
+```bash
+python -c "from anarci import anarci; print('ANARCI import ready')"
+```
 
-Citation and archival DOI information will be added with the release.
+Successful import alone does not verify the external numbering runtime. Record the Python, ANARCI and HMMER versions when rerunning. Optional Excel output from `make_table_s2.py --xlsx` additionally requires `openpyxl`. PyMOL is not required for these sequence workflows.
 
-## Contact
+## Reproduce the germline tables
+
+Commands below start in the repository root. Work in a separate directory because the historical scripts use filenames relative to the current working directory and can overwrite generated files.
+
+```bash
+mkdir -p work/germline
+```
+
+Place these seven IMGT files in `work/germline/`, using the exact filenames:
+
+| Segment | Input | Sequence format |
+| --- | --- | --- |
+| IGHV | `hv-imgt-480.fas` | IMGT-gapped amino acids |
+| IGKV | `kv-imgt-140.fas` | IMGT-gapped amino acids |
+| IGLV | `lv-imgt-133.fas` | IMGT-gapped amino acids |
+| IGHJ | `hj-imgt.fas` | Amino acids |
+| IGKJ | `kj-imgt.fas` | Amino acids |
+| IGLJ | `lj-imgt.fas` | Amino acids |
+| IGHD | `IGHD.fas.fasta` | Nucleotides |
+
+Preserve IMGT header annotations and V-region alignment gaps. Run:
+
+```bash
+cd work/germline
+python ../../check_duplicate_alleles.py
+python ../../analyze_germline_cys.py
+cd germline_cys_results
+python ../../../make_germline_single_cys_table.py
+python ../../../make_table1_summary.py
+```
+
+From this results directory, compare the regenerated files with the committed references and then run the independent verifier:
+
+```bash
+cmp input_checksums.tsv ../../../input_checksums.tsv &&
+cmp Table1_germline_summary.tsv ../../../Table1_germline_summary.tsv &&
+cmp TableS_germline_single_cys_locations.tsv ../../../TableS_germline_single_cys_locations.tsv &&
+cmp germline_single_cys_table.tsv ../../../germline_single_cys_table.tsv &&
+python ../../../verify_table1.py
+```
+
+`cmp` is silent on identical files. Investigate differences before replacing reference outputs. The verifier expects the source FASTAs one directory above its working directory. The optional historical comparison can be run here with `python ../../../compare_IGHD_TableS3.py`.
+
+The summary uses complete references annotated exactly `F`. Eligible V references must retain canonical Cys23 and Cys104; the selected V category has one additional cysteine. Selected J translations contain one cysteine. For D segments, each allele is counted once per orientation if at least one unambiguous translation contains exactly one cysteine. All three offsets are evaluated in each orientation; stop-containing frames are retained in this coding-potential analysis. D results do not establish productive rearrangement or expressed usage. Percentages describe eligible reference alleles, not individuals or population frequencies. V alignment columns beyond Cys104 are retained explicitly as alignment-column annotations.
+
+## Reproduce GSRS extraction and numbering
+
+Start again in the repository root. Place the original gzip-compressed `dump-public-2026-08-06.gsrs` in `work/gsrs/`:
+
+```bash
+mkdir -p work/gsrs
+cd work/gsrs
+python ../../extract_gsrs_proteins.py
+python ../../extract_gsrs_mabs_20260806.py
+python ../../gsrs_single_cys_imgt_20260806.py
+python ../../extract_single_cys_domains.py
+```
+
+The first script reports invalid JSON records it skips; retain that console output and investigate any unexpected parsing failures. The extraction includes specified antibody protein types. The subsequent two-sequence screen applies narrower eligibility rules in its source code; the curated sequence table is not identical to that screening cohort. Retain the generated QC tables when reviewing a rerun.
+
+The domain extractor uses a fixed list of identifiers and expected IMGT positions. It selects the cysteine-bearing domain, not every VH/VL domain in each construct. Its Palivizumab fallback is a sequence supplied from PDB 2HWZ; the S2 builder separately checks that sequence against the PDB SEQRES records.
+
+## Rebuild the curated sequence tables
+
+`make_table_s2.py` requires the finalized eight-column, 22-row annotation table as a DOCX file. This file is not included in the repository snapshot documented here; it must be supplied separately. It carries curated target, germline, origin and status annotations, which the script copies rather than infers.
+
+The `--inputs` argument accepts a ZIP or a directory containing these five files directly:
+
+- `gsrs_mabs_20260806.jsonl`
+- `gsrs_single_cys_imgt_20260806.tsv`
+- `table23_single_cys_domains.tsv`
+- `table23_single_cys_domains.fasta`
+- `2HWZ.pdb`
+
+The first four are generated by the GSRS workflow; obtain the PDB file separately. Starting from the repository root, for example:
+
+```bash
+python make_table_s2.py \
+  --table2 /path/to/final/Table2.docx \
+  --inputs /path/to/sequence-inputs \
+  --out work/TableS2_rebuilt
+```
+
+Choose an empty output directory; the builder refuses to overwrite a nonempty one. The committed `TableS2_results/input_checksums.tsv` records the original input fingerprints. That directory's `provenance.json` and `README.txt` explain the output fields and source policies. A full exact rerun requires the original source inputs and annotation DOCX; the committed curated outputs alone are insufficient to regenerate all upstream steps.
+
+The S2 builder checks sequences against local source records and reuses existing IMGT annotations; it does not run ANARCI again or establish mutation mechanisms. Sequential sequence indices are distinct from IMGT positions. Full GSRS subunits can include constant regions and fusion partners. An additional cysteine in a sequence does not by itself establish its chemical state or functional effect.
+
+## Citation and contact
+
+Archival DOI and release citation information will be added with the release.
 
 Prabakaran Ponraj  
-GitHub: https://github.com/praba-ponraj
+https://github.com/praba-ponraj
