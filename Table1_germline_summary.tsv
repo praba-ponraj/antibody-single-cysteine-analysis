@@ -1,0 +1,9 @@
+gene_segment	eligible_functional_genes	eligible_functional_alleles	genes_with_single_cys	alleles_with_single_cys	percent_eligible_alleles	cys_positions_and_regions
+IGHV	60	267	9	22	8.24	102:FR3; 103:FR3; 26:FR1; 30:CDR1; 38:CDR1; 40:FR2; 55:FR2; 59:CDR2; 92:FR3
+IGHD direct	23	33	4	6	18.18	offset 0: D-segment aa 10; offset 0: D-segment aa 4; offset 0: D-segment aa 7
+IGHD inverted	23	33	10	11	33.33	offset 0: D-segment aa 9; offset 1: D-segment aa 8; offset 2: D-segment aa 3; offset 2: D-segment aa 4; offset 2: D-segment aa 8
+IGHJ	6	14	0	0	0.00	None
+IGKV	43	88	3	8	9.09	55:FR2; 93:FR3
+IGKJ	5	6	1	1	16.67	J-segment aa 1
+IGLV	33	92	5	11	11.96	26:FR1; 40:FR2; 75:FR3; alignment_column_105:CDR3_V_encoded
+IGLJ	7	10	0	0	0.00	None
