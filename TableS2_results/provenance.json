@@ -1,0 +1,13 @@
+{
+  "table2_entries": 22,
+  "selected_domain_records": 23,
+  "gsrs_records_found": 22,
+  "source_snapshot": "2026-08-06",
+  "annotation_policy": "Table 2 germline and origin text copied verbatim, not inferred or reassigned.",
+  "numbering_policy": "IMGT positions reused from supplied extraction outputs; no new ANARCI run.",
+  "sequence_index_policy": "1-based position within selected domain sequence; distinct from IMGT numbering.",
+  "subunit_policy": "Full deposited GSRS subunits, including constant regions/fusion sequences. They are not labeled as isolated VH/VL domains.",
+  "screen_policy": "All extra-Cys positions copied from original screen; no disulfide pairing inferred.",
+  "palivizumab_policy": "Selected VL validated against PDB 2HWZ SEQRES. Absence from protein-only extract is not absence of a GSRS UNII record.",
+  "germline_alignment_policy": "No raw germline alignments were supplied; curated assignments retained without claiming independent origin verification."
+}
