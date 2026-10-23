@@ -49,7 +49,7 @@ Commands below start in the repository root. Work in a separate directory becaus
 mkdir -p work/germline
 ```
 
-Place these seven IMGT files in `work/germline/`, using the exact filenames:
+Obtain the corresponding human germline reference sequences from [IMGT](https://www.imgt.org/), then save them locally in `work/germline/` using the filenames below. Original IMGT reference files are not included in this repository.
 
 | Segment | Input | Sequence format |
 | --- | --- | --- |
