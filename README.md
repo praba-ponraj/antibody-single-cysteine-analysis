@@ -129,6 +129,15 @@ Choose an empty output directory; the builder refuses to overwrite a nonempty on
 
 The S2 builder checks sequences against local source records and reuses existing IMGT annotations; it does not run ANARCI again or establish mutation mechanisms. Sequential sequence indices are distinct from IMGT positions. Full GSRS subunits can include constant regions and fusion partners. An additional cysteine in a sequence does not by itself establish its chemical state or functional effect.
 
+## Licensing
+
+Analysis scripts are licensed under the MIT License in LICENSE.
+
+Original curated annotations and tables are licensed under Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+
+These licenses do not replace the terms applicable to third-party source material from IMGT, GSRS or the PDB.
+
 ## Citation and contact
 
 Repository: https://github.com/praba-ponraj/antibody-single-cysteine-analysis
