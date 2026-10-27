@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build auditable Table S2 from finalized Table 2 and local sequence outputs.
+"""Build auditable Table S2 from curated annotations and local sequence outputs.
 Core outputs require only Python's standard library. Optional XLSX uses openpyxl.
 No online queries, germline reassignment, SHM inference, or new IMGT numbering.
 """
@@ -29,7 +29,7 @@ def cell_text(cell):
     return '\n'.join(paragraphs).strip().replace('\uf0e0','-->').replace('→','-->')
 
 
-def read_table2(path):
+def read_table2_docx(path):
     with zipfile.ZipFile(path) as z: root=ET.fromstring(z.read('word/document.xml'))
     for table in root.iter(W+'tbl'):
         cells=[[cell_text(c) for c in r.findall(W+'tc')] for r in table.findall(W+'tr')]
@@ -52,6 +52,50 @@ def read_table2(path):
         if len(rows)!=22: raise ValueError('Expected finalized 22-row Table 2; found '+str(len(rows)))
         return rows
     raise ValueError('No Table 2 found in Word document')
+
+
+ANNOTATION_FIELDS = [
+    'table2_no', 'antibody', 'target', 'gsrs_uniis',
+    'germline_and_antibody_origin', 'cys_segment', 'domain', 'cys_imgt',
+    'region', 'clinical_status', 'origin_remarks',
+]
+
+
+def read_table2(path):
+    """Read portable curated annotations; retain support for the original DOCX."""
+    if path.suffix.lower() == '.docx':
+        return read_table2_docx(path)
+    if path.suffix.lower() != '.tsv':
+        raise ValueError('Annotation input must be a TSV or DOCX file')
+    with path.open(newline='', encoding='utf-8-sig') as handle:
+        reader = csv.DictReader(handle, delimiter='\t')
+        missing = set(ANNOTATION_FIELDS) - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError('Missing annotation columns: ' + ', '.join(sorted(missing)))
+        rows = []
+        seen_uniis = set()
+        for line_no, source in enumerate(reader, 2):
+            if None in source or any(source.get(k) is None for k in ANNOTATION_FIELDS):
+                raise ValueError(f'Malformed annotation TSV record at line {line_no}')
+            row = {k: source[k] for k in ANNOTATION_FIELDS}
+            try:
+                row['table2_no'] = int(row['table2_no'])
+            except ValueError as error:
+                raise ValueError(f'Invalid annotation row number at line {line_no}') from error
+            if not row['antibody'].strip() or row['domain'] not in ('VH', 'VL'):
+                raise ValueError(f'Invalid antibody/domain at line {line_no}')
+            if not re.fullmatch(r'\d+[A-Z]?', row['cys_imgt']):
+                raise ValueError(f'Invalid IMGT site at line {line_no}')
+            if not row['cys_segment'] or set(row['cys_segment']) - set(AA3.values()):
+                raise ValueError(f'Invalid cysteine-containing segment at line {line_no}')
+            for unii in row['gsrs_uniis'].split(';'):
+                if not re.fullmatch(r'[A-Z0-9]{10}', unii) or unii in seen_uniis:
+                    raise ValueError(f'Invalid or duplicate UNII at line {line_no}: {unii}')
+                seen_uniis.add(unii)
+            rows.append(row)
+    if len(rows) != 22 or [r['table2_no'] for r in rows] != list(range(1, 23)):
+        raise ValueError('Expected 22 consecutively numbered curated annotation rows')
+    return rows
 
 
 class Inputs:
@@ -84,7 +128,7 @@ def write_tsv(path,rows,fields=None):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--table2',required=True,type=Path,help='Final 22-row Table 2 DOCX')
+    ap.add_argument('--table2',required=True,type=Path,help='Curated Table2_annotations.tsv (or original 22-row DOCX)')
     ap.add_argument('--inputs',required=True,type=Path,help='TableS2_inputs.zip or extracted directory')
     ap.add_argument('--out',type=Path,default=Path('TableS2_results'))
     ap.add_argument('--xlsx',action='store_true',help='Also create XLSX; requires openpyxl')

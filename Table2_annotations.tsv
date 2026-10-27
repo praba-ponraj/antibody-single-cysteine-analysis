@@ -1,0 +1,67 @@
+table2_no	antibody	target	gsrs_uniis	germline_and_antibody_origin	cys_segment	domain	cys_imgt	region	clinical_status	origin_remarks
+1	Muromonab-CD3	CD3ε	JGA39ICE2V	"VH: IGHV1-18-13*01
+VL: IGKV4-59*01
+(Mouse)"	ARYYDDHYCLDY	VH	114	CDR-H3	FDA approved 1986; discontinued 2010	Potential Y-->C SHM or junctional origin; first approved therapeutic monoclonal antibody.
+2	Teplizumab	CD3ε	S4M959U2IJ	"VH: IGHV3-30*01
+VL: IGKV1-33*01
+(Humanized)"	ARYYDDHYCLDY	VH	114	CDR-H3	FDA approved 2022	Cys retained from Muromonab-CD3.
+3	Solitomab	CD3ε / EpCAM	ZQQ51B5708	"VH: IGHV1-46*01
+VL: IGKV4-59*01
+(Humanized)"	ARYYDDHYCLDY	VH	114	CDR-H3	Phase I completed	Muromonab-derived Cys; bispecific construct.
+4	Pamrevlumab	CTGF / CCN2	QS5F6VTS0O	"VH: IGHV3-13*06
+VL: IGKV1D-16*01
+(Human)"	ARGDYYGSGSFFDC	VH	117	CDR-H3	Phase III; program discontinued 2024	SHM-derived Y-->C; likely IGHJ4 origin.
+5	Ordesekimab	IL-15	EJ48MR05C3	"VH: IGHV5-51*01
+VL: IGKV3-20*01
+(Human)"	ARGGNWNCFDY	VH	114	CDR-H3	Phase II	Potential Y-->C SHM or junctional origin.
+6	Tositumomab	CD20	0343IGH41U;K1KT5M40JC	"VH: IGHV9-3-1*01
+VL: IGLV3*01
+(Mouse)"	FVTTACLQINN	VH	88	FR3	FDA approved 2003; discontinued 2014	SHM-derived Y-->C; includes the radioiodinated form.
+7	Sotigalimab	CD40	JEA93WJ5DG	"VH: IGHV3-30*01
+VL: IGKV1-27*01
+(Humanized, rabbit-derived)"	QCTGYGISWPIGG	VL	106	CDR-L3	Phase II	Cysteine origin unresolved.
+8	Seribantumab	ERBB3 / HER3	1N3L70MDFX	"VH: IGHV3-23*01
+VL: IGLV2-23*02
+(Human)"	CSYAGSSIFVI	VL	105	CDR-L3	Phase II; CRESTONE terminated	Germline-encoded Cys, IGLV2-23*02.
+9	Figitumumab	IGF1R	VE267FC2UB	"VH: IGHV3-23*01
+VL: IGKV1-17*01
+(Human)"	LQHNSYPCS	VL	116	CDR-L3	Phase III; discontinued	Germline-encoded Cys, IGKJ2*04.
+10	Ormutivimab	Rabies virus G	N7NY3SG25X	"VH: IGHV1-69*01
+VL: IGLV2-11*01
+(Human)"	CSYAGDYTPGVV	VL	105	CDR-L3	China approved 2022	Germline-encoded Cys, IGLV2-11*01.
+11	Grisnilimab	CD7	5ADI68Z0PC	"VH: IGHV9-3-1*01
+VL: IGLV1*01
+(Mouse)"	ALWCSNHLV	VL	108	CDR-L3	Phase III as T-Guard	SHM-derived Y-->C.
+12	Secukinumab	IL-17A	DLG4EML025	"VH: IGHV3-7*01
+VL: IGKV3-20*01
+(Human)"	QQYGSSPCT	VL	116	CDR-L3	FDA approved 2015	Potential I-->C SHM or junctional origin.
+13	Palivizumab	RSV F	DQ448MW7KS	"VH: IGHV2-70*01
+VL: IGKV1-5*01
+(Humanized)"	GDRVTITCKCQ	VL	25	FR1	FDA approved 1998; US supply ended 2025	SHM-derived A-->C; sequence from PDB 2HWZ.
+14	Rafivirumab	Rabies virus G	F6G4126BPE	"VH: IGHV1-69*01
+VL: IGLV2-11*01
+(Human)"	CSYAGDYTPGVV	VL	105	CDR-L3	Phase II as CL184; trials completed	Germline-encoded Cys, IGLV2-11*01.
+15	Tregalizumab	CD4	43D26MK176	"VH: IGHV3-15*06
+VL: IGKV4-1*01
+(Humanized)"	GFSFSDCRMY	VH	37	CDR-H1	Phase II; trial terminated	SHM-derived A-->C.
+16	Urelumab	CD137 / 4-1BB	230902QLLC	"VH: IGHV4-34*01
+VL: IGKV3-11*01
+(Human)"	ALTFCGGTKVEIK	VL	119	FR4	Phase II	SHM-derived G-->C, IGKJ4*01.
+17	Pidilizumab	PD-1	B932PAQ1BQ	"VH: IGHV7-4-1*02
+VL: IGKV1-9*03
+(Humanized)"	TSYCLTINSLQP	VL	88	FR3	Phase II; trials completed / terminated	SHM-derived T-->C.
+18	Laprituximab	EGFR	4CK8OPD3FG	"VH: IGHV1-87*02 
+VL: IGKV19-93*01
+(Chimeric)"	GQGLECIGT	VH	52	FR2	Phase I as IMGN289; trial terminated	SHM-derived W-->C; ADC form IMGN289.
+19	Falbikitug	Leukemia Inhibitory Factor (LIF)	E4JL3K3CI6	"VH: IGHV3-15*07
+VL: IGKV2-24*01
+(Humanized)"	TCWEWDLDF	VH	106	CDR-H3	Phase II	Potential T-->C SHM or junctional origin.
+20	Firsekibart	IL-1β	6ZU8B6H4KT	"VH: IGHV3-49*05
+VL: IGLV3-1*01
+(Human)"	DKFACWYQQ	VL	40	FR2	China approved 2025	Germline-encoded Cys, IGLV3-1*01.
+21	Gulgafafusp alfa	GLP-1R	LYK65H95KT	"VH: IGHV3-33*01
+VL: IGKV1-12*01
+(Humanized)"	QPEDFAIYCCQQ	VL	103	FR3	Phase III program (GMA102)	SHM-derived Y-->C; antibody–GLP-1 fusion.
+22	Iodine I-131 monoclonal antibody 81C6	Tenascin	D4E1UP3RMV	"VH: IGHV1-14*02
+VL: IGKV2-109*01
+(Mouse)"	NENFKCKATLT	VH	74	FR3	Phase II	SHM-derived G-->C; radioiodinated antibody.
