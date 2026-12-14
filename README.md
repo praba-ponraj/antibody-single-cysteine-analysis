@@ -1,7 +1,6 @@
 # Antibody single-cysteine analysis
 
-**Archived release:** [Zenodo DOI: 10.5281/zenodo.23687418](https://doi.org/10.5281/zenodo.23687418)
-
+**Archived release (v1):** [Zenodo DOI: 10.5281/zenodo.23687418](https://doi.org/10.5281/zenodo.23687418)
 
 Scripts and curated reproducibility materials for analysis of non-canonical cysteines in antibody sequences and human immunoglobulin germline reference data.
 
